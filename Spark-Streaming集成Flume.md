@@ -9,8 +9,11 @@
 **首先在Flume的安装目录下的conf目录下编辑spark-flume.conf文件，内容如下**：
 
 `#The configuration file needs to define the sources, `
+
 `#the channels and the sinks.`
+
 `#Sources, channels and sinks are defined per agent, `
+
 `#in this case called 'agent'`
 
 `a2.sources = r2`
@@ -62,7 +65,6 @@
 
 **然后运行下面程序：**
 
-`
 `import org.apache.spark._`
 
 `import org.apache.spark.streaming._`
