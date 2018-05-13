@@ -12,6 +12,7 @@ Apache kafka 是分布式的发布以及订阅的消息系统，由LinkedIn公�
 
 ![kafka01](https://github.com/ljcan/jqBlogs/blob/master/QQ%E6%88%AA%E5%9B%BE20180513151634.png)
 
+![kafka02](https://github.com/ljcan/jqBlogs/blob/master/kafka02.png)
 
 它依赖于zookeeper，因此需要安装zookeeper，但是它内部自带zookeeper，不过一般使用外部的（和hbase一样）：
 
