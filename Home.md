@@ -1,1 +1,1 @@
-Welcome to the jqBlogs wiki!
+# Welcome to the LiuJunqiang's blogs home page.
