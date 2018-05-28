@@ -50,16 +50,19 @@ val rdd = sc.textFile("hdfs://hadoop-senior.ibeifeng.com:8020/user/beifeng/spark
 **2.分割为Array**
 
 rdd.map(_.split(" ")).collect	
+
 	Array(aa, 78)
 	
 **3.将数组转化为元组**
 
 rdd.map(_.split(" ")).map(x => (x(0),x(1))).collect
+
 	(aa,78)
 	
 **4.按照key进行分组**
 
 rdd.map(_.split(" ")).map(x => (x(0),x(1))).groupByKey.collect
+
 	(aa,CompactBuffer(78, 80, 69, 97))
 
 **5.打印第二个元素**
@@ -86,11 +89,15 @@ rdd.map(_.split(" ")).map(x => (x(0),x(1))).groupByKey.map(
        yy.toList   
     }
 ).collect
+
 	List[String]
+
 	List(78, 80, 69, 97)
 	
 List 方法：	
+
 	def sorted[B >: A]: List[A]
+
 	根据排序对列表进行排序
 
 **7.排序**
@@ -102,11 +109,15 @@ rdd.map(_.split(" ")).map(x => (x(0),x(1))).groupByKey.map(
        yy.toList.sorted
     }
 ).collect	
+
 	List[String]
+
 	List(69, 78, 80, 97)
 	
 List 方法：	
+
 	def reverse: List[A]
+
 	返回新列表，在相反的顺序元素
 
 **8.将排序后的list反转**
@@ -118,14 +129,19 @@ rdd.map(_.split(" ")).map(x => (x(0),x(1))).groupByKey.map(
        yy.toList.sorted.reverse
     }
 ).collect
+
 	List[String]
+
 	List(97, 80, 78, 69)
 
 List 方法：	
+
 	def take(n: Int): List[A]
+
 	返回前n个元素
 	
 	def takeRight(n: Int): List[A]
+
 	返回最后n个元素
 
 **9.取list的前三个元素**
