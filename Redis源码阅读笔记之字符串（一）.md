@@ -8,8 +8,8 @@ C语言获取字符串长度的时间复杂度为O(N)，SDS获取字符串长度
 
 C语言在字符串拼接的时候有可能会缓冲区溢出，而SDS API会在拼接字符串时先检查是否有可用空间，如果没有会进行分配然后拼接，因此防止了缓冲区溢出。
 
-`
-/*
+
+`/*
  * 对 sds 中 buf 的长度进行扩展，确保在函数执行之后，
  * buf 至少会有 addlen + 1 长度的空余空间
  * （额外的 1 字节是为 \0 准备的）
@@ -59,12 +59,12 @@ sds sdsMakeRoomFor(sds s, size_t addlen) {
 
     // 返回 sds
     return newsh->buf;
-}
+}`
 
-`
 
-`
-/*
+
+
+`/*
  * 将长度为 len 的字符串 t 追加到 sds 的字符串末尾
  *
  * 返回值
@@ -106,6 +106,4 @@ sds sdscatlen(sds s, const void *t, size_t len) {
 
     // 返回新 sds
     return s;
-}
-
-`
+}`
