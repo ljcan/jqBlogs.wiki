@@ -1,5 +1,53 @@
 ## SDS和C语言字符串的比较
 
+在redis中，字符串（String）是由一个结构体SDS（Simple Dynamic String）组成，不仅字符串使用SDS，它也可以用于缓冲区：AOF模块中的AOF缓冲区以及客户端状态中的输入缓冲区都是由SDS组成的。其结构图如下：
+![redis04](https://github.com/ljcan/jqBlogs/blob/master/redis04.png)
+
+其源码如下所示：
+```
+/*
+ * 类型别名，用于指向 sdshdr 的 buf 属性
+ */
+typedef char *sds;
+
+/*
+ * 保存字符串对象的结构
+ */
+struct sdshdr {
+    
+    // buf 中已占用空间的长度
+    int len;
+
+    // buf 中剩余可用空间的长度
+    int free;
+
+    // 数据空间
+    char buf[];
+};
+/*
+ * 返回 sds 实际保存的字符串的长度
+ *
+ * T = O(1)
+ */
+static inline size_t sdslen(const sds s) {
+	//sdshdr的大小等于len+free+buf=4+4+buf,而buf=len+free+1('\0'C语言字符串结束符)
+	//一个SDS结构体的大小等于SDS=buf+size(free)+size(len)=buf+8=len+free+9（刚开始没有创建字符串时len=0,free=0）
+	//减去结构体本身的大小剩下的为实际保存的字符串的长度
+    struct sdshdr *sh = (void*)(s-(sizeof(struct sdshdr)));
+    return sh->len;
+}
+
+/*
+ * 返回 sds 可用空间的长度
+ *
+ * T = O(1)
+ */
+static inline size_t sdsavail(const sds s) {
+    struct sdshdr *sh = (void*)(s-(sizeof(struct sdshdr)));
+    return sh->free;
+}
+```
+
 ### 时间复杂度的比较
 
 C语言获取字符串长度的时间复杂度为O(N)，SDS获取字符串长度的时间复杂度为O(1)。
