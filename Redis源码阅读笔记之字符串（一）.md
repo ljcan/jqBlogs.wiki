@@ -206,3 +206,79 @@ sds sdscatlen(sds s, const void *t, size_t len) {
 ### SDS API
 ![redis02](https://github.com/ljcan/jqBlogs/blob/master/redis02.png)
 ![redis03](https://github.com/ljcan/jqBlogs/blob/master/redis03.png)
+
+在这些API中，需要注意：
+
+sdsclear函数清空字符串内容时使用的是惰性删除。源码如下：
+```
+void sdsclear(sds s) {
+
+    // 取出 sdshdr
+    struct sdshdr *sh = (void*) (s-(sizeof(struct sdshdr)));
+
+    // 重新计算属性
+    sh->free += sh->len;
+    sh->len = 0;
+
+    // 将结束符放到最前面（相当于惰性地删除 buf 中的内容）
+    sh->buf[0] = '\0';
+}
+```
+
+sdstrim函数对SDS两端的内容进行修剪
+
+```
+/*
+ * 对 sds 左右两端进行修剪，清除其中 cset 指定的所有字符
+ *
+ * 比如 sdsstrim(xxyyabcyyxy, "xy") 将返回 "abc"
+ *
+ * 复杂性：
+ *  T = O(M*N)，M 为 SDS 长度， N 为 cset 长度。
+ */
+/* Remove the part of the string from left and from right composed just of
+ * contiguous characters found in 'cset', that is a null terminted C string.
+ *
+ * After the call, the modified sds string is no longer valid and all the
+ * references must be substituted with the new pointer returned by the call.
+ *
+ * Example:
+ *
+ * s = sdsnew("AA...AA.a.aa.aHelloWorld     :::");
+ * s = sdstrim(s,"A. :");
+ * printf("%s\n", s);
+ *
+ * Output will be just "Hello World".
+ */
+sds sdstrim(sds s, const char *cset) {
+    struct sdshdr *sh = (void*) (s-(sizeof(struct sdshdr)));
+    char *start, *end, *sp, *ep;
+    size_t len;
+
+    // 设置和记录指针
+    sp = start = s;
+    ep = end = s+sdslen(s)-1;
+
+    // 修剪, T = O(N^2)
+	//strchr函数用来查找某字符在字符串中首次出现的位置
+    while(sp <= end && strchr(cset, *sp)) sp++;
+    while(ep > start && strchr(cset, *ep)) ep--;
+
+    // 计算 trim 完毕之后剩余的字符串长度
+    len = (sp > ep) ? 0 : ((ep-sp)+1);
+    
+    // 如果有需要，前移字符串内容
+    // T = O(N)
+    if (sh->buf != sp) memmove(sh->buf, sp, len);
+
+    // 添加终结符
+    sh->buf[len] = '\0';
+
+    // 更新属性
+    sh->free = sh->free+(sh->len-len);
+    sh->len = len;
+
+    // 返回修剪后的 sds
+    return s;
+}
+```
