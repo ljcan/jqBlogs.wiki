@@ -152,4 +152,9 @@ sds sdscatlen(sds s, const void *t, size_t len) {
 
 可以使用<string.h>库中的部分函数来对字符串进行比较，拼接等操作。
 
+### C字符串与SDS之间的区别总结
+![redis01](https://github.com/ljcan/jqBlogs/blob/master/redis01.png)
 
+### SDS API
+![redis02](https://github.com/ljcan/jqBlogs/blob/master/redis02.png)
+![redis03](https://github.com/ljcan/jqBlogs/blob/master/redis03.png)
