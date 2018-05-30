@@ -66,7 +66,8 @@ sds sdsMakeRoomFor(sds s, size_t addlen) {
 
 
 
-`/*
+```
+/*
  * 将长度为 len 的字符串 t 追加到 sds 的字符串末尾
  *
  * 返回值
@@ -108,4 +109,5 @@ sds sdscatlen(sds s, const void *t, size_t len) {
 
     // 返回新 sds
     return s;
-}`
+}
+```
