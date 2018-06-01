@@ -34,7 +34,7 @@ typedef struct listIter {
 } listIter;
 ```
 ![redis05](https://github.com/ljcan/jqBlogs/blob/master/redis05.png)
-使用adlist.h/list来组成多个链表，这个结构体提供了访问链表的头结点和尾节点的指针，还有计数器len，并且还有操作链表的其他API。并且头结点的前指针以及尾节点后指针指向null。源码如下：
+使用adlist.h/list来组成多个链表，这个结构体提供了访问链表的头结点和尾节点的指针，还有计数器len，并且还有操作链表的其他API。并且头结点的前指针以及尾节点后指针指向null，因此为无环链表。源码如下：
 ```
 /*
  * 双端链表结构
