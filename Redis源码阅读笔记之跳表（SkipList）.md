@@ -20,6 +20,7 @@ typedef struct zset {
 ``
 
 对于跳表，Redis底层使用了两个结构来定义实现，一个是zskiplistNode跳表节点，另一个是zskiplist跳表的定义。其中源码如下(redis.h/)：
+
 ```
 /*
  * Redis 对象
@@ -45,8 +46,7 @@ typedef struct redisObject {
     void *ptr;
 
 } robj;
-```
-```
+
 /*
  * 跳跃表节点
  */
@@ -102,6 +102,7 @@ zskiplist 用来描述一个跳表链，它提供了访问跳表的头结点以�
 下面看看在有序集合中redis时如何创建跳表以及插入数据的。t_zset.c中部分源码如下：
 
 创建跳表：
+
 ```
 /*
  * 创建一个层数为 level 的跳跃表节点，
@@ -155,6 +156,7 @@ zskiplist *zslCreate(void) {
 }
 ```
 redis在初始化一个跳表节点的时候会随机初始化一个32以内的数字作为新节点的level，源码如下：
+
 ```
 /* Returns a random level for the new skiplist node we are going to create.
  *
@@ -178,7 +180,9 @@ int zslRandomLevel(void) {
     return (level<ZSKIPLIST_MAXLEVEL) ? level : ZSKIPLIST_MAXLEVEL;
 }
 ```
+
 下面是插入在一个跳表中插入一个节点：
+
 ```
 /*
  * 创建一个成员为 obj ，分值为 score 的新节点，
