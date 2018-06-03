@@ -17,7 +17,7 @@ typedef struct zset {
     zskiplist *zsl;
 
 } zset;
-``
+```
 
 对于跳表，Redis底层使用了两个结构来定义实现，一个是zskiplistNode跳表节点，另一个是zskiplist跳表的定义。其中源码如下(redis.h/)：
 
