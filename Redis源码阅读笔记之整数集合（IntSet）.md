@@ -48,6 +48,7 @@ intset *intsetNew(void) {
     return is;
 }
 ```
+```
 /* Search for the position of "value".
  * 
  * 在集合 is 的底层数组中查找值 value 所在的索引。
