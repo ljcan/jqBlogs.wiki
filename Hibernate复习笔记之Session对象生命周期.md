@@ -1,7 +1,7 @@
 # 对象生命周期及crud操作
 
 ## 1、对象状态及生命周期
-![对象声明周期](jqBlogs/Hibernate对象生命周期.png)
+![对象声明周期](https://github.com/ljcan/jqBlogs/blob/master/Hibernate%E5%AF%B9%E8%B1%A1%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F.png)
 
 1. 瞬时状态：session中没有，数据库中没有
 
