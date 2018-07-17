@@ -1,4 +1,4 @@
-# HelloHibernate详解
+# Hibernate详解
 **1、Configuration管理读取配置文件**
 ```
 	//读取src下hibernate.properties,不推荐使用
@@ -9,7 +9,7 @@
 		//cfg.addProperties();
 		//cfg.addResource()
 Configuration在一个应用中，最好写一个。通过configuration来创建SessionFactory对象
-2、SessionFactory对象：是一个session工厂。是一个重量级对象。在一个应用中最好也是单列的。是一个线程安全的。属于进程级别的对象。
+2、SessionFactory对象：是一个session工厂。是一个重量级对象。在一个应用中最好也是单例的。是一个线程安全的。属于进程级别的对象。
 //2.通过Configuration创建SessionFactory对象
 			//在hibernate3.x中是这种写法
 			//SessionFactory sf = cfg.buildSessionFactory();
@@ -23,8 +23,11 @@ Configuration在一个应用中，最好写一个。通过configuration来创建
 		  					.build();
 		SessionFactory sf = cfg.buildSessionFactory(registry);
 ```
+
 3、Session对象：使用hibernate进行数据库操作，主要使用session。Session可以理解为对Connection对象的一个包装。Session对象中提供了对数据库的crud操作。Session是一个线程不安全的对象。生命周期非常短暂，一般和事务一一对应。Session又称为hibernate中的一级缓存。Session又是transaction对象的工厂。
+
 4、Transaction对象：事务管理对象。通过session来获取到该对象。包括了事务的开启，事务的提交，事务的回滚。
+
 ```
 //第一种写法
 		Transaction tx = session.beginTransaction();
