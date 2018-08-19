@@ -6,19 +6,19 @@ Spark在Driver上，对Application的每一个stage的task，进行分配之前�
 
 对于我们来说，当然不希望是类似于第二种情况的了。最好的，当然是task和数据在一个节点上，直接从本地executor的BlockManager中获取数据，纯内存，或者带一点磁盘IO；如果要通过网络传输数据的话，那么实在是，性能肯定会下降的，大量网络传输，以及磁盘IO，都是性能的杀手。
 
-数据本地化有以下几种方式：
+**数据本地化有以下几种方式：**
 
-PROCESS_LOCAL：进程本地化，代码和数据在同一个进程中，也就是在同一个executor中；计算数据的task由executor执行，数据在executor的BlockManager中；性能最好
+1. PROCESS_LOCAL：进程本地化，代码和数据在同一个进程中，也就是在同一个executor中；计算数据的task由executor执行，数据在executor的BlockManager中；性能最好
 
-NODE_LOCAL：节点本地化，代码和数据在同一个节点中；比如说，数据作为一个HDFS block块，就在节点上，而task在节点上某个executor中运行；或者是，数据和task在一个节点上的不同executor中；数据需要在进程间进行传输
+2. NODE_LOCAL：节点本地化，代码和数据在同一个节点中；比如说，数据作为一个HDFS block块，就在节点上，而task在节点上某个executor中运行；或者是，数据和task在一个节点上的不同executor中；数据需要在进程间进行传输
 
-NO_PREF：对于task来说，数据从哪里获取都一样，没有好坏之分
+3. NO_PREF：对于task来说，数据从哪里获取都一样，没有好坏之分
 
-RACK_LOCAL：机架本地化，数据和task在一个机架的两个节点上；数据需要通过网络在节点之间进行传输
+4. RACK_LOCAL：机架本地化，数据和task在一个机架的两个节点上；数据需要通过网络在节点之间进行传输
 
-ANY：数据和task可能在集群中的任何地方，而且不在一个机架中，性能最差
+5. ANY：数据和task可能在集群中的任何地方，而且不在一个机架中，性能最差
 
-我们什么时候要调节这个参数？
+**我们什么时候要调节这个参数？**
 
 观察日志，spark作业的运行日志，推荐大家在测试的时候，先用client模式，在本地就直接可以看到比较全的日志。
 日志里面会显示，starting task。。。，PROCESS LOCAL、NODE LOCAL
@@ -31,7 +31,7 @@ ANY：数据和task可能在集群中的任何地方，而且不在一个机架�
 
 你别本末倒置，本地化级别倒是提升了，但是因为大量的等待时长，spark作业的运行时间反而增加了，那就还是不要调节了
 
-怎么调节？
+**怎么调节？**
 
 spark.locality.wait，默认是3s；6s，10s
 
