@@ -7,9 +7,9 @@
 4、如果你想选用sort based shuffle manager，而且你们公司的spark版本比较高，是1.5.x版本的，那么可以考虑去尝试使用tungsten-sort shuffle manager。看看性能的提升与稳定性怎么样。
 
 总结：
-1、在生产环境中，不建议大家贸然使用第三点和第四点：
-2、如果你不想要你的数据在shuffle时排序，那么就自己设置一下，用hash shuffle manager。
-3、如果你的确是需要你的数据在shuffle时进行排序的，那么就默认不用动，默认就是sort shuffle manager；或者是什么？如果你压根儿不care是否排序这个事儿，那么就默认让他就是sort的。调节一些其他的参数（consolidation机制）。（80%，都是用这种）
+1. 在生产环境中，不建议大家贸然使用第三点和第四点：
+2. 如果你不想要你的数据在shuffle时排序，那么就自己设置一下，用hash shuffle manager。
+3. 如果你的确是需要你的数据在shuffle时进行排序的，那么就默认不用动，默认就是sort shuffle manager；或者是什么？如果你压根儿不care是否排序这个事儿，那么就默认让他就是sort的。调节一些其他的参数（consolidation机制）。（80%，都是用这种）
 
 spark.shuffle.manager：hash、sort、tungsten-sort（自己实现了内存管理）
 
