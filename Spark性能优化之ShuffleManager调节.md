@@ -14,7 +14,11 @@
 spark.shuffle.manager：hash、sort、tungsten-sort（自己实现了内存管理）
 
 new SparkConf().set("spark.shuffle.manager", "hash")
+
 new SparkConf().set("spark.shuffle.manager", "tungsten-sort")
 
-// 默认就是，new SparkConf().set("spark.shuffle.manager", "sort")
+// 默认就是：
+
+new SparkConf().set("spark.shuffle.manager", "sort")
+
 new SparkConf().set("spark.shuffle.sort.bypassMergeThreshold", "550")
