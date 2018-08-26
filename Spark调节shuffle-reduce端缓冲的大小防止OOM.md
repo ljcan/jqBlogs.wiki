@@ -4,4 +4,4 @@
 
 不过当系统的资源很充足的时候，我们也可以增加buffer的大小，减小网络传输性能的开销。
 
-对于reduce端buffer的大小，可以通过参数<font color=red size=3>spark.reducer.maxSizeInFlight</font>来设置，默认48MB。
+对于reduce端buffer的大小，可以通过参数<font color=red size=3>**spark.reducer.maxSizeInFlight**</font>来设置，默认48MB。
