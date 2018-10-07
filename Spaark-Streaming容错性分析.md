@@ -1,6 +1,6 @@
-** 问题1：**假设在t2，Worker挂掉了，挂掉的Worker直到t3才完全恢复，由于挂掉的原因，上一次生成的job不一定被 完全处理，因此需要重新提交一次。在这里，可能会导致同一批数据有重复处理的情况发生，从而无法达到exactly-once的语义效果。
+**问题1：**假设在t2，Worker挂掉了，挂掉的Worker直到t3才完全恢复，由于挂掉的原因，上一次生成的job不一定被 完全处理，因此需要重新提交一次。在这里，可能会导致同一批数据有重复处理的情况发生，从而无法达到exactly-once的语义效果。
 
-** 问题2：**在<t2,t3>这一段挂掉的时间内，没有新的数据被接收，所以Spark Streaming的SocketReceiver适合用来充当Client侧而不是Server侧。SocketReceiver读取到的数据应该存在一个具有冗余备份机制的内存数据库或者缓存队列中，如Kafka。
+**问题2：**在<t2,t3>这一段挂掉的时间内，没有新的数据被接收，所以Spark Streaming的SocketReceiver适合用来充当Client侧而不是Server侧。SocketReceiver读取到的数据应该存在一个具有冗余备份机制的内存数据库或者缓存队列中，如Kafka。
 
 在Master重启后，会再次主动创建Receiver，将Receiver派发到某一个特定的Executor之上。
 
