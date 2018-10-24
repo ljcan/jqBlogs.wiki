@@ -2,6 +2,18 @@
 
 可以在调用 reduceByKey 或者 groupByKey 的时候传入一个参数指定 reduce 第二个stage 的并行度，这样shuffle之后每个task分配的数据不会很多，基本上解决了数据倾斜的问题，但是治标不治本。
 
+## Reduce Join 转换为 Map Join
+
+对于join操作，肯定会走shuffle操作，因为我们可以直接在map聚合相同key的数据，避免发生shuffle操作，从而从根源上杜绝了数据倾斜问题。
+
+**适用场景：**
+如果是两个RDD进行join操作，其中一个比较小。因为需要将小的RDD进行broadcast出去，会在每个executor的blockmanager中驻留一份，因此要确保
+内存足够去存放那个小的RDD的数据。
+
+**实现步骤：**
+1.将小的RDD做一个广播变量。
+2.使用mapToPair函数将相同key的数据聚集到一个task中。
+
 ## 随机 key 进行双重聚合
 
 使用与 reduceByKey 或者 groupByKey 
