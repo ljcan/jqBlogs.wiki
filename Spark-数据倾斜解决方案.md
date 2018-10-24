@@ -1,8 +1,8 @@
-## 提高Shuffle操作reduce端的并行度
+## 一、提高Shuffle操作reduce端的并行度
 
 可以在调用 reduceByKey 或者 groupByKey 的时候传入一个参数指定 reduce 第二个stage 的并行度，这样shuffle之后每个task分配的数据不会很多，基本上解决了数据倾斜的问题，但是治标不治本。
 
-## Reduce Join 转换为 Map Join
+## 二、Reduce Join 转换为 Map Join
 
 对于join操作，肯定会走shuffle操作，因为我们可以直接在map聚合相同key的数据，避免发生shuffle操作，从而从根源上杜绝了数据倾斜问题。
 
@@ -14,7 +14,7 @@
 1.将小的RDD做一个广播变量。
 2.使用mapToPair函数将相同key的数据聚集到一个task中。
 
-## 随机 key 进行双重聚合
+## 三、随机 key 进行双重聚合
 
 使用与 reduceByKey 或者 groupByKey 
 
@@ -24,7 +24,7 @@
 3. 去除标记（去掉前缀或后缀）。
 4. 进行全局聚合。
 
-## Sample随机抽取倾斜key进行二次join
+## 四、Sample随机抽取倾斜key进行二次join
 
 **实现原理：**
 随机取样按照key出现的次数获取倾斜key，将一个RDD转换为两个RDD，然后使用这两个RDD和需要join的RDD分别进行join操作，最后使用union
@@ -43,7 +43,7 @@ join操作的两个RDD中有一个RDD的key的数量比较少，但是数据量�
 将那个抽取的key加一个100以内的随机数前缀进行打散操作，使得均匀分布
 然后再进行join操作，之后去掉前缀。
 
-## 随机数以及扩容表进行join操作
+## 五、随机数以及扩容表进行join操作
 
 实现步骤：
 1. 对一个RDD进行随机扩容，比如每条数据增加10以内的前缀数据，扩大10倍。
