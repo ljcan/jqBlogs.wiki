@@ -7,3 +7,5 @@
    ![大数据群](https://github.com/ljcan/jqBlogs/blob/master/qrcode_1541342690222.jpg)
 
 ###  请访问：【[不清不慎CSDN博客地址](https://blog.csdn.net/qq_37142346)】
+
+###  更多请转至：【[学习点滴](https://github.com/ljcan/Java_Review)】
